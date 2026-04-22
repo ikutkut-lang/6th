@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحدي المطوية الذكية - النسخة الاحترافية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-orange: #fb923c;
+            --neon-blue: #3b82f6;
+            --neon-purple: #a855f7;
+            --neon-emerald: #10b981;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: #020617;
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .bg-glow {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% -20%, #1e1b4b, #020617);
+            z-index: -1;
+        }
+
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.15), rgba(168, 85, 247, 0.15));
+            filter: blur(80px);
+            border-radius: 50%;
+            z-index: -1;
+            animation: move-blob 20s infinite alternate;
+        }
+
+        @keyframes move-blob {
+            from { transform: translate(-10%, -10%); }
+            to { transform: translate(20%, 20%); }
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            border-color: rgba(251, 146, 60, 0.3);
+            box-shadow: 0 15px 40px rgba(251, 146, 60, 0.1);
+        }
+
+        .text-shimmer {
+            background: linear-gradient(to right, #fff, #fb923c, #a855f7, #fff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 4s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .step-icon-container {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            margin-bottom: 1.5rem;
+        }
+
+        .step-icon-bg {
+            position: absolute;
+            inset: 0;
+            background: currentColor;
+            opacity: 0.1;
+            border-radius: 24px;
+            transform: rotate(-10deg);
+            transition: transform 0.3s ease;
+        }
+
+        .glass-card:hover .step-icon-bg {
+            transform: rotate(0deg) scale(1.1);
+        }
+
+        .step-number {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 28px;
+            height: 28px;
+            background: white;
+            color: black;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 0.75rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .timer-glow {
+            text-shadow: 0 0 40px rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #fb923c, #ea580c);
+            box-shadow: 0 10px 20px -5px rgba(234, 88, 12, 0.4);
+        }
+
+        .content-badge {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 4px 12px;
+            border-radius: 99px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: #94a3b8;
+            text-transform: uppercase;
+        }
+
+        .leader-glow {
+            border-color: rgba(251, 146, 60, 0.6) !important;
+            box-shadow: 0 0 20px rgba(251, 146, 60, 0.2);
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.8), rgba(251, 146, 60, 0.05));
+        }
+
+        #groups-grid {
+            display: grid;
+            transition: all 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow"></div>
+    <div class="blob"></div>
+
+    <div class="max-w-7xl mx-auto px-6 py-8 relative">
+        
+        <!-- Header -->
+        <header class="flex flex-col lg:flex-row justify-between items-center mb-16 gap-8">
+            <div class="flex items-center gap-6">
+                <div class="p-4 glass-card rounded-3xl rotate-3 hover:rotate-0 transition-transform">
+                    <span class="text-5xl">🔥</span>
+                </div>
+                <div>
+                    <h1 class="text-4xl md:text-6xl font-black text-shimmer mb-1 tracking-tight">مختبر الفيزياء الذكي</h1>
+                    <p class="text-slate-400 font-bold tracking-widest text-sm flex items-center gap-2">
+                        <span class="inline-block w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+                        تحدي المطوية الحرارية الاحترافي
+                    </p>
+                </div>
+            </div>
+
+            <div class="glass-card p-4 rounded-3xl flex items-center gap-5 border-white/10 min-w-[300px]">
+                <div class="w-14 h-14 bg-gradient-to-br from-yellow-400 to-orange-600 rounded-2xl flex items-center justify-center text-3xl shadow-inner">🏆</div>
+                <div>
+                    <div id="leader-name" class="text-xl font-black text-white">--</div>
+                    <div id="leader-score" class="text-orange-400 font-black text-[10px] uppercase tracking-tighter">في انتظار بطل الفصل...</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Timer Section -->
+        <section class="max-w-4xl mx-auto mb-20">
+            <div class="glass-card rounded-[4rem] p-10 text-center relative border-white/5 overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-orange-500 to-transparent opacity-50"></div>
+                <div id="timer-display" class="text-9xl md:text-[11rem] font-black text-white leading-none timer-glow mb-6 tabular-nums">10:00</div>
+                
+                <div class="flex justify-center gap-3 mb-10">
+                    <div class="px-5 py-2 bg-white/5 rounded-full border border-white/10 text-xs font-bold text-slate-400">نظام توقيت دقيق</div>
+                    <div class="px-5 py-2 bg-orange-500/10 rounded-full border border-orange-500/20 text-xs font-bold text-orange-400">التحدي نشط</div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-6 items-center">
+                    <div class="flex items-center glass-card rounded-2xl px-6 py-3 border-white/10">
+                        <input type="number" id="timer-input" value="10" min="1" class="bg-transparent text-white w-12 text-center font-black text-3xl outline-none">
+                        <span class="text-slate-500 font-black text-sm mr-2">دقيقة</span>
+                    </div>
+                    <button id="timer-start" onclick="toggleTimer()" class="btn-primary text-white font-black px-12 py-5 rounded-2xl transition-all hover:scale-105 active:scale-95 text-lg">إطلاق التحدي 🚀</button>
+                    <button onclick="resetTimer()" class="bg-white/5 hover:bg-white/10 text-white font-bold px-8 py-5 rounded-2xl transition-all border border-white/10">إعادة تعيين</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Steps Section -->
+        <section class="mb-24">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-black text-white mb-4">دليل صناعة المطوية</h2>
+                <p class="text-slate-400 font-medium italic">اتبع الخطوات التالية بدقة للوصول للمركز الأول</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="glass-card p-8 rounded-[3rem] flex flex-col items-center text-center group">
+                    <div class="step-icon-container text-orange-500">
+                        <div class="step-icon-bg"></div>
+                        <div class="relative z-10 text-5xl">📄</div>
+                        <div class="step-number">1</div>
+                    </div>
+                    <h3 class="text-xl font-black text-white mb-3">الطي الأولي</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed font-medium">اطوِ ورقتك بالعرض من المنتصف لتحديد المركز، ثم افتحها ليكون لديك خط فاصل واضح.</p>
+                </div>
+                <div class="glass-card p-8 rounded-[3rem] flex flex-col items-center text-center group">
+                    <div class="step-icon-container text-blue-500">
+                        <div class="step-icon-bg"></div>
+                        <div class="relative z-10 text-5xl">👐</div>
+                        <div class="step-number">2</div>
+                    </div>
+                    <h3 class="text-xl font-black text-white mb-3">الأبواب الذكية</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed font-medium">اطوِ الجوانب باتجاه الخط المركزي لتلتقي الحواف في المنتصف تماماً (مثل الأبواب).</p>
+                </div>
+                <div class="glass-card p-8 rounded-[3rem] flex flex-col items-center text-center group">
+                    <div class="step-icon-container text-purple-500">
+                        <div class="step-icon-bg"></div>
+                        <div class="relative z-10 text-5xl">✂️</div>
+                        <div class="step-number">3</div>
+                    </div>
+                    <h3 class="text-xl font-black text-white mb-3">هندسة الألسنة</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed font-medium">قص كل جانب من المنتصف أفقياً لتصنع 4 ألسنة مستقلة تفتح وتغلق بإبداع.</p>
+                </div>
+                <div class="glass-card p-8 rounded-[3rem] flex flex-col items-center text-center group">
+                    <div class="step-icon-container text-emerald-500">
+                        <div class="step-icon-bg"></div>
+                        <div class="relative z-10 text-5xl">🖊️</div>
+                        <div class="step-number">4</div>
+                    </div>
+                    <h3 class="text-xl font-black text-white mb-3">التوثيق العلمي</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed font-medium">وزع العناوين الأربعة على الألسنة واكتب شرحك الفيزيائي المبهر داخل كل منها.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Points Panel -->
+        <section class="mb-24">
+            <div class="flex items-center justify-between mb-10">
+                <div>
+                    <h2 class="text-4xl font-black text-white tracking-tight">رادار النقاط المباشر</h2>
+                    <p class="text-slate-500 text-sm font-bold">يتم ترتيب المجموعات تلقائياً حسب التصدر</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="groups-grid"></div>
+        </section>
+
+        <!-- Foldable Content Details -->
+        <section class="mb-24">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black text-white mb-4">محتويات المطوية الأربعة</h2>
+                <p class="text-slate-500 font-bold uppercase tracking-[0.3em] text-xs">Scientific Data for Your Foldable</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <!-- PART 1 -->
+                <div class="glass-card p-10 rounded-[3rem] relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-orange-500/10 rounded-bl-[5rem] -mr-10 -mt-10 transition-all group-hover:scale-110"></div>
+                    <div class="relative z-10">
+                        <div class="content-badge mb-6 inline-block">الجزء الأول</div>
+                        <h3 class="text-3xl font-black text-orange-400 mb-6 flex items-center gap-3">
+                            <span class="text-4xl">🌡️</span> مفاهيم أساسية
+                        </h3>
+                        <ul class="space-y-4">
+                            <li class="flex gap-4">
+                                <span class="text-orange-500 font-bold">•</span>
+                                <p class="text-slate-300 text-sm leading-relaxed"><strong class="text-white">درجة الحرارة:</strong> مقياس لمتوسط الطاقة الحركية للجزيئات في المادة.</p>
+                            </li>
+                            <li class="flex gap-4">
+                                <span class="text-orange-500 font-bold">•</span>
+                                <p class="text-slate-300 text-sm leading-relaxed"><strong class="text-white">الطاقة الحرارية:</strong> مجموع طاقة الحركة وطاقة الوضع لجميع جزيئات الجسم.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- PART 2 -->
+                <div class="glass-card p-10 rounded-[3rem] relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-bl-[5rem] -mr-10 -mt-10 transition-all group-hover:scale-110"></div>
+                    <div class="relative z-10">
+                        <div class="content-badge mb-6 inline-block">الجزء الثاني</div>
+                        <h3 class="text-3xl font-black text-blue-400 mb-6 flex items-center gap-3">
+                            <span class="text-4xl">🔄</span> طرق انتقال الحرارة
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="bg-white/5 p-4 rounded-2xl border border-white/5 text-center">
+                                <span class="block text-xl mb-2">🧱</span>
+                                <span class="block font-bold text-white text-xs mb-1">التوصيل</span>
+                                <span class="text-[10px] text-slate-400">في المواد الصلبة</span>
+                            </div>
+                            <div class="bg-white/5 p-4 rounded-2xl border border-white/5 text-center">
+                                <span class="block text-xl mb-2">💧</span>
+                                <span class="block font-bold text-white text-xs mb-1">الحمل</span>
+                                <span class="text-[10px] text-slate-400">في السوائل والغازات</span>
+                            </div>
+                            <div class="bg-white/5 p-4 rounded-2xl border border-white/5 text-center">
+                                <span class="block text-xl mb-2">☀️</span>
+                                <span class="block font-bold text-white text-xs mb-1">الإشعاع</span>
+                                <span class="text-[10px] text-slate-400">عبر الفراغ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PART 3 -->
+                <div class="glass-card p-10 rounded-[3rem] relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 rounded-bl-[5rem] -mr-10 -mt-10 transition-all group-hover:scale-110"></div>
+                    <div class="relative z-10">
+                        <div class="content-badge mb-6 inline-block">الجزء الثالث</div>
+                        <h3 class="text-3xl font-black text-purple-400 mb-6 flex items-center gap-3">
+                            <span class="text-4xl">❄️</span> العزل الحراري
+                        </h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                            <strong class="text-white">المادة العازلة:</strong> هي مادة لا تنتقل الطاقة الحرارية خلالها بسهولة وتستخدم للحفاظ على الحرارة.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-purple-500/10 text-purple-300 px-3 py-1 rounded-lg text-[11px] font-bold border border-purple-500/20">الصوف الزجاجي</span>
+                            <span class="bg-purple-500/10 text-purple-300 px-3 py-1 rounded-lg text-[11px] font-bold border border-purple-500/20">الفلين</span>
+                            <span class="bg-purple-500/10 text-purple-300 px-3 py-1 rounded-lg text-[11px] font-bold border border-purple-500/20">الفراغ (ثيرموس)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PART 4 -->
+                <div class="glass-card p-10 rounded-[3rem] relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-bl-[5rem] -mr-10 -mt-10 transition-all group-hover:scale-110"></div>
+                    <div class="relative z-10">
+                        <div class="content-badge mb-6 inline-block">الجزء الرابع</div>
+                        <h3 class="text-3xl font-black text-emerald-400 mb-6 flex items-center gap-3">
+                            <span class="text-4xl">🏭</span> تطبيقات عملية
+                        </h3>
+                        <ul class="space-y-4">
+                            <li class="flex gap-4">
+                                <div class="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center shrink-0 text-emerald-500 font-bold">1</div>
+                                <p class="text-slate-300 text-sm leading-relaxed"><strong class="text-white">المحرك الحراري:</strong> جهاز يقوم بتحويل الطاقة الحرارية إلى طاقة ميكانيكية.</p>
+                            </li>
+                            <li class="flex gap-4">
+                                <div class="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center shrink-0 text-emerald-500 font-bold">2</div>
+                                <p class="text-slate-300 text-sm leading-relaxed"><strong class="text-white">المبردات (الثلاجة):</strong> تنقل الطاقة الحرارية من المنطقة الأبرد للأدفأ ببذل شغل.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Goal Section (NEW) -->
+        <section class="mb-16">
+            <div class="glass-card rounded-[3rem] p-12 relative overflow-hidden bg-gradient-to-br from-slate-900/80 to-indigo-950/40">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-orange-500/0 via-orange-500/40 to-orange-500/0"></div>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="w-24 h-24 bg-orange-500/10 rounded-3xl flex items-center justify-center shrink-0 border border-orange-500/20 animate-pulse">
+                        <span class="text-5xl">🎯</span>
+                    </div>
+                    <div>
+                        <h2 class="text-3xl font-black text-white mb-4">الهدف من النشاط</h2>
+                        <p class="text-slate-300 text-lg leading-relaxed max-w-4xl">
+                            يهدف هذا التحدي إلى <span class="text-orange-400 font-bold">ترسيخ مفاهيم الطاقة الحرارية</span> وتطبيقاتها من خلال التعلم بالعمل (Learning by Doing). يسعى النشاط إلى تنمية مهارات التلخيص العلمي، الإبداع في التصميم، والعمل الجماعي تحت ضغط التوقيت، مما يحول المادة العلمية الجافة إلى تجربة تفاعلية لا تُنسى.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center pb-12">
+            <p class="text-slate-600 text-xs font-bold tracking-[0.4em] uppercase">Smart Physics Lab &copy; 2024 - Excellence in Education</p>
+        </footer>
+    </div>
+
+    <script>
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        let timerInterval = null, timeLeft = 600, initialTime = 600, isTimerRunning = false;
+
+        let groups = [
+            { id: 1, name: "فريق البلازما", score: 0, icon: "⚡", color: "orange" },
+            { id: 2, name: "رواد الطاقة", score: 0, icon: "🚀", color: "blue" },
+            { id: 3, name: "عباقرة المادة", score: 0, icon: "🧬", color: "purple" },
+            { id: 4, name: "نجوم الإشعاع", score: 0, icon: "🌟", color: "yellow" },
+            { id: 5, name: "محترفو العزل", score: 0, icon: "🛡️", color: "emerald" },
+            { id: 6, name: "مكتشفو الحمل", score: 0, icon: "🔍", color: "red" }
+        ];
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            const display = document.getElementById('timer-display');
+            display.innerText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function toggleTimer() {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const btn = document.getElementById('timer-start');
+            if (!isTimerRunning) {
+                if (timerInterval === null) {
+                    initialTime = (parseInt(document.getElementById('timer-input').value) || 10) * 60;
+                    timeLeft = initialTime;
+                }
+                isTimerRunning = true;
+                btn.innerText = "إيقاف مؤقت ⏸";
+                timerInterval = setInterval(() => {
+                    timeLeft--; updateTimerDisplay();
+                    if (timeLeft <= 0) { clearInterval(timerInterval); playSound('fail'); btn.innerText = "انتهى الوقت!"; }
+                }, 1000);
+            } else {
+                isTimerRunning = false; clearInterval(timerInterval);
+                btn.innerText = "استئناف التحدي ▶";
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval); timerInterval = null; isTimerRunning = false;
+            initialTime = (parseInt(document.getElementById('timer-input').value) || 10) * 60;
+            timeLeft = initialTime;
+            updateTimerDisplay();
+        }
+
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'success') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.1);
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.3);
+            } else if (type === 'warning') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(150, audioCtx.currentTime); 
+                osc.frequency.linearRampToValueAtTime(70, audioCtx.currentTime + 0.2); 
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.001, audioCtx.currentTime + 0.4);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.4);
+            } else if (type === 'fail') {
+                osc.frequency.setValueAtTime(200, audioCtx.currentTime);
+                osc.frequency.linearRampToValueAtTime(100, audioCtx.currentTime + 0.5);
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.001, audioCtx.currentTime + 1);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 1);
+            }
+        }
+
+        function renderGroups() {
+            const grid = document.getElementById('groups-grid');
+            const sortedGroups = [...groups].sort((a, b) => b.score - a.score);
+            const topScore = sortedGroups[0].score;
+
+            grid.innerHTML = '';
+            sortedGroups.forEach((group, index) => {
+                const isLeader = topScore > 0 && group.score === topScore;
+                const card = document.createElement('div');
+                card.className = `glass-card rounded-[3rem] p-8 relative overflow-hidden transition-all duration-500 ${isLeader ? 'leader-glow ring-2 ring-orange-500/50 scale-105 z-10' : 'opacity-90'}`;
+                
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-8">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center text-3xl border border-white/10 relative">
+                                ${isLeader ? '👑' : group.icon}
+                            </div>
+                            <div>
+                                <h3 class="font-black text-white text-base">${group.name}</h3>
+                                <p class="text-[9px] text-slate-500 font-black uppercase tracking-[0.2em]">الترتيب: #${index + 1}</p>
+                            </div>
+                        </div>
+                        <div class="text-4xl font-black ${isLeader ? 'text-orange-400' : 'text-white'}">${group.score}</div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="addPoints(${group.id}, 5)" class="py-3 rounded-2xl bg-emerald-500/10 text-emerald-400 text-[10px] font-black hover:bg-emerald-500 hover:text-white transition-all border border-emerald-500/20">🎨 إبداع +5</button>
+                        <button onclick="addPoints(${group.id}, 3)" class="py-3 rounded-2xl bg-blue-500/10 text-blue-400 text-[10px] font-black hover:bg-blue-500 hover:text-white transition-all border border-blue-500/20">🤝 تعاون +3</button>
+                        <button onclick="addPoints(${group.id}, 2)" class="py-3 rounded-2xl bg-yellow-500/10 text-yellow-400 text-[10px] font-black hover:bg-yellow-500 hover:text-white transition-all border border-yellow-500/20">🤫 هدوء +2</button>
+                        <button onclick="addPoints(${group.id}, -3)" class="py-3 rounded-2xl bg-red-500/10 text-red-400 text-[10px] font-black hover:bg-red-600 hover:text-white transition-all border border-red-500/20">⚠️ مخالفة -3</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            
+            if (topScore > 0) {
+                document.getElementById('leader-name').innerText = sortedGroups[0].name;
+                document.getElementById('leader-score').innerText = `متصدر بـ ${topScore} نقطة 🥇`;
+            }
+        }
+
+        function addPoints(id, p) {
+            const g = groups.find(x => x.id === id);
+            if (g) { 
+                g.score += p; 
+                if (p > 0) playSound('success');
+                else if (p < 0) playSound('warning');
+                renderGroups(); 
+            }
+        }
+
+        window.onload = () => { renderGroups(); updateTimerDisplay(); };
+    </script>
+</body>
+</html>
